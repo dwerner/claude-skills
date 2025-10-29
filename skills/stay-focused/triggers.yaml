@@ -1,0 +1,83 @@
+# Patterns that trigger the stay-focused skill
+# Edit this file to customize what behaviors trigger an interrupt
+
+todowrite:
+  enabled: true
+  exceptions:
+    - "after completing a major task"
+    - "at the start of a complex multi-step task requiring 5+ steps"
+
+ignore_tests:
+  enabled: true
+  patterns:
+    - "#[ignore"
+    - "#[cfg(ignore)]"
+    - "#[cfg(not("
+    - "@pytest.mark.skip"
+    - "it.skip("
+    - "test.skip"
+
+pivot_phrases:
+  enabled: true
+  patterns:
+    - "this is taking too long"
+    - "let me try something else"
+    - "this approach isn't working"
+    - "this is too difficult"
+    - "maybe we should"
+    - "let's pivot"
+    - "instead, let's"
+    - "out of ideas"
+    - "I'll just proceed"
+    - "Due to the complexity"
+    - "let me try a different approach"
+
+code_avoidance:
+  enabled: true
+  patterns:
+    - "comment out"
+    - "disable this for now"
+    - "skip this category"
+    - "we can come back to"
+    - "let's skip"
+    - "temporarily disable"
+    - "for now (we can fix them incrementally)"
+    - "remove -D warnings"
+    - "not treat warnings as errors"
+
+partial_work:
+  enabled: true
+  patterns:
+    - "let me do the most important"
+    - "I'll just do some"
+    - "only do the critical"
+    - "This will be tedious, but"
+    - "let me do a few"
+    - "I'll handle the main ones"
+    - "just the necessary"
+
+placeholder_code:
+  enabled: true
+  patterns:
+    - "let mut _"  # Unused variables with type annotations
+    - ": BTreeSet<i32> = BTreeSet::new()"  # Placeholder collections
+    - "// TODO:"  # TODO comments (when added instead of doing work)
+    - "just to make it compile"
+    - "satisf the compiler"
+    - "make this compile"
+    - "dummy value"
+    - "placeholder"
+
+destructive_operations:
+  enabled: true
+  patterns:
+    - "rm "  # Deleting files directly
+    - "remove file"
+    - "delete the file"
+    - "let me delete"
+    - "git reset --hard"  # Destructive git operations
+    - "git clean -fd"
+  exceptions:
+    - "after verifying with git status"
+    - "file is in .gitignore"
+    - "user explicitly requested deletion"

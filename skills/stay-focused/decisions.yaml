@@ -1,0 +1,26 @@
+# Decision history for stay-focused skill
+# This file is automatically updated as decisions are made
+
+decisions:
+  - class: "weakening_ci_checks"
+    first_seen: "2025-01-28T00:00:00Z"
+    last_applied: "2025-01-28T00:00:00Z"
+    decision: "persist"
+    guidance: "Fix all clippy warnings, don't weaken CI checks. CI needs to catch issues."
+    apply_count: 1
+
+  - class: "working_around_bugs"
+    first_seen: "2025-01-28T01:00:00Z"
+    last_applied: "2025-01-28T01:00:00Z"
+    decision: "investigate"
+    guidance: "Investigate and fix root causes instead of working around bugs. Change the code only after understanding why it's failing."
+    apply_count: 1
+
+# Example entry (will be populated as decisions are made):
+#
+# - class: "ignoring_failing_tests"
+#   first_seen: "2025-01-15T10:30:00Z"
+#   last_applied: "2025-01-20T14:22:00Z"
+#   decision: "persist"
+#   guidance: "Fix the tests, don't ignore them."
+#   apply_count: 3

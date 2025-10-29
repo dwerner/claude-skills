@@ -1,0 +1,11 @@
+# Code Style Choices
+#
+# This file captures code style instructions and best practices.
+# It's maintained by the remember-style-choices skill.
+# Keep entries succinct and general - they should work across projects.
+
+categories:
+  error-handling:
+    - rule: "Never create Result type aliases over std::result::Result"
+      rationale: "Causes type confusion, incompatible trait implementations, and breaking changes"
+      example: "Use bare Result<T, ErrorType> in signatures. Import conflicting types with 'as' (e.g., use anyhow::Result as AnyhowResult)"
