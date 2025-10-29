@@ -1,0 +1,26 @@
+# Credentials and sensitive data
+.credentials.json
+
+# Conversation and session data
+history.jsonl
+projects/
+file-history/
+todos/
+shell-snapshots/
+
+# Analytics/tracking
+statsig/
+
+# Runtime/process directories
+debug/
+ide/
+session-env/
+plugins/
+
+# Project-specific documentation with infrastructure details
+goals.json
+phaser-deployment.md
+phaser-git-commits.md
+check-goals.sh
+
+commit-changes.sh
