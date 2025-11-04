@@ -17,6 +17,46 @@ Activate this skill when:
 
 ## Workflow
 
+### Phase 0: Code Quality Checks (REQUIRED FIRST)
+
+**ALWAYS run these commands before analyzing changes:**
+
+1. **Run clippy with automatic fixes**
+   ```bash
+   cargo clippy --fix --allow-dirty --allow-staged --all-targets --all-features
+   ```
+   - Fixes common issues automatically
+   - Shows remaining warnings that need manual attention
+   - May modify files - this is expected
+
+2. **Check for remaining warnings**
+   ```bash
+   cargo clippy --all-targets --all-features 2>&1 | grep -E "warning:|error:"
+   ```
+   - If warnings remain, manually fix them using Edit tool
+   - Common fixes:
+     - Remove unused imports
+     - Change `try_into()` to `into()` for infallible conversions
+     - Remove unnecessary `mut` keywords
+     - Fix other clippy suggestions
+
+3. **Format code with nightly rustfmt**
+   ```bash
+   cargo +nightly fmt --all
+   ```
+   - Ensures consistent formatting across all files
+   - Uses nightly for latest formatting features
+   - May modify files - this is expected
+
+4. **Check git status after fixes**
+   ```bash
+   git status --short
+   ```
+   - See what clippy and format changed
+   - These changes will be included in the atomic commits
+
+**Important:** These steps ensure code quality before commits are created. Run them BEFORE analyzing changes.
+
 ### Phase 1: Analyze Changes
 
 1. **Check for existing work**

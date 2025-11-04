@@ -1,0 +1,43 @@
+# Agent Role Hints for Shared Context
+#
+# These are suggestions to help agents communicate effectively.
+# Agents can adapt or create new roles as needed.
+
+common_roles:
+  Explorer:
+    purpose: "Search and understand the codebase, locate implementations, identify patterns"
+    typical_messages: "Code locations, architectural patterns, what exists or is missing"
+
+  Coder:
+    purpose: "Implement features, fix bugs, refactor code"
+    typical_messages: "What changed from a public interface perspective, new features, bugs fixed"
+
+  Tester:
+    purpose: "Validate functionality, run tests, check performance"
+    typical_messages: "Test results, failures with reproduction steps, performance regressions"
+
+  Reviewer:
+    purpose: "Check code quality, security, and architecture"
+    typical_messages: "Issues found, architectural concerns, security problems"
+
+  Researcher:
+    purpose: "Find external documentation, references, and best practices"
+    typical_messages: "Documentation links, external references, dependency information"
+
+  Planner:
+    purpose: "Make decisions, clarify requirements, approve approaches"
+    typical_messages: "Approved approaches, user decisions, requirement clarifications"
+
+# Communication guidelines
+guidelines:
+  messages:
+    - "Be concise - focus on what the recipient needs to act on"
+    - "Emphasize public interface changes and user-visible behavior"
+    - "Include file paths and line numbers for code references"
+    - "Clearly state any action required from the recipient"
+
+  context:
+    - "Save your progress to enable resuming or handoff"
+    - "Clearly note any blocking issues"
+    - "Track which files you're modifying"
+    - "Leave notes for your future self or a replacement agent"

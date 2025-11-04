@@ -6,9 +6,6 @@
   },
   "permissions": {
     "deny": [
-      "Bash(rm:*)",
-      "Bash(unlink:*)",
-      "Bash(ssh:rm*)"
     ]
   }
 }

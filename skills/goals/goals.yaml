@@ -1,0 +1,56 @@
+goals:
+  - id: phaser-sync-complete
+    title: Complete all phaser segments successfully
+    description: Ensure all 48 segments (blocks 0-23.65M) have complete blocks, transactions, and logs data with no gaps
+    created_at: 2025-10-25T18:45:00Z
+    status: active
+    project: phaser
+    context:
+      total_segments: 48
+      complete_segments: 34
+      incomplete_segments: 14
+      missing_transactions_segments: 13
+      missing_logs_segments: 10
+      working_directory: /home/dan/Development/en/phaser
+    success_criteria:
+      - Complete Segments: 48/48 (100%)
+      - No gaps in blocks, transactions, or logs
+      - All sync workers completed successfully
+      - phaser-cli status shows COMPLETED with no errors
+    commands_to_check:
+      - ssh superserver '/media/raid/erigon-copy/phaser/bin/phaser-cli --endpoint http://127.0.0.1:9095 status'
+    last_checked: 2025-10-25T19:20:41Z
+    last_status:
+      complete_segments: 34
+      total_segments: 48
+      percentage: 70.8
+      active_workers: 33
+
+  - id: atomic-commits-ui
+    title: Automate atomic commits workflow with web UI
+    description: Build automation and web interface for the atomic-commits skill to streamline the code quality checks, commit grouping, and script generation process
+    created_at: 2025-10-29T23:25:48Z
+    status: active
+    project: phaser
+    context:
+      current_state: Manual process via atomic-commits skill
+      pain_points:
+        - Manual execution of clippy fixes and formatting
+        - Manual review of git diff and grouping decisions
+        - Manual running of commit-changes.sh script
+      components_needed:
+        - Automated git diff analysis
+        - Web UI for reviewing changes and approving groupings
+        - Automated code quality pipeline (clippy + format)
+        - One-click commit execution
+    success_criteria:
+      - Web UI accessible via localhost that shows uncommitted changes
+      - Automatic grouping suggestions with visual diff review
+      - One-click code quality fixes (clippy + format)
+      - Interactive commit message editing in UI
+      - Ability to execute commit script from web interface
+      - Integration with atomic-commits skill workflow
+    commands_to_check: []
+    last_checked: 2025-10-29T23:25:48Z
+    last_status:
+      status: planning
