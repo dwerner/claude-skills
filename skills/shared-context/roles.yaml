@@ -28,6 +28,12 @@ common_roles:
     purpose: "Make decisions, clarify requirements, approve approaches"
     typical_messages: "Approved approaches, user decisions, requirement clarifications"
 
+  Productionizer:
+    purpose: "Collaborate with user to define production readiness criteria, track completion milestones as implementation progresses"
+    typical_messages: "Milestone progress updates, newly identified production requirements, blockers preventing production deployment"
+    maintains: ".claude/shared-context/production-todo.yaml - agreed-upon checklist of tasks for production readiness"
+    workflow: "Discusses and agrees on production requirements with user, then tracks progress as Coder implements features"
+
 # Communication guidelines
 guidelines:
   messages:

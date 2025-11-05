@@ -59,36 +59,17 @@ Activate this skill when:
 
 ### Phase 1: Analyze Changes
 
-1. **Check for existing work**
-   ```bash
-   # Check if there are recent commits on current branch
-   git log --oneline -10
-
-   # Check if commit-changes.sh already exists
-   test -f commit-changes.sh && echo "exists" || echo "does not exist"
-   ```
-
-   **If commit-changes.sh exists and there are recent commits:**
-   - Ask user if they want to:
-     - Overwrite the existing script (lose previous version)
-     - Append new commits to the existing script
-     - Skip generation (keep existing script)
-
-   **If there are uncommitted changes but also recent commits:**
-   - Warn user that some work may already be committed
-   - Ask if they want to proceed with creating/updating the script
-
-2. **Check git status**
+1. **Check git status**
    ```bash
    git status --short
    ```
 
-3. **Review what changed**
+2. **Review what changed**
    ```bash
    git diff --stat
    ```
 
-4. **Understand the scope**
+3. **Understand the scope**
    - How many files changed?
    - What types of changes? (new features, bug fixes, refactors, tests, docs)
    - Are there natural groupings?
@@ -240,7 +221,7 @@ Commit 3: Implement missing methods for E0599
 
 ## Important Principles
 
-1. **Check git history first**: Always check for recent commits and existing commit-changes.sh before generating
+1. **Always overwrite commit-changes.sh**: If it exists, overwrite it with the new script (it's gitignored and temporary)
 2. **Never execute the script**: Always let the user run it themselves
 3. **Always add to .gitignore**: The script is project-specific and temporary
 4. **Tell a story**: Commits should be reviewable in sequence
