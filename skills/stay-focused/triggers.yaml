@@ -31,6 +31,7 @@ pivot_phrases:
     - "I'll just proceed"
     - "Due to the complexity"
     - "let me try a different approach"
+    - "let me see if I can work around"
 
 code_avoidance:
   enabled: true

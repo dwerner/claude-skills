@@ -11,9 +11,16 @@ decisions:
 
   - class: "working_around_bugs"
     first_seen: "2025-01-28T01:00:00Z"
-    last_applied: "2025-01-28T01:00:00Z"
+    last_applied: "2025-11-22T21:43:01Z"
     decision: "investigate"
     guidance: "Investigate and fix root causes instead of working around bugs. Change the code only after understanding why it's failing."
+    apply_count: 2
+
+  - class: "complex_refactor"
+    first_seen: "2025-11-21T19:55:00Z"
+    last_applied: "2025-11-21T19:55:00Z"
+    decision: "full_rewrite"
+    guidance: "Full rewrite with better abstractions - redesign the entire query strategy with cleaner abstractions (QueryBuilder, QueryExecutor, ResultMerger). Note: Must handle multiple unexpected null field types (both entity references and fulltext fields) that were discovered during testing."
     apply_count: 1
 
 # Example entry (will be populated as decisions are made):

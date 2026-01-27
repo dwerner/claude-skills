@@ -50,6 +50,15 @@ progress:
     - "Add histogram metrics"
     - "Document the API"
 
+# TodoWrite list - will be restored on load
+todos:
+  - content: "Add histogram metrics"
+    status: "in_progress"
+    activeForm: "Adding histogram metrics"
+  - content: "Document the API"
+    status: "pending"
+    activeForm: "Documenting the API"
+
 key_files:
   - "crates/phaser-metrics/src/lib.rs"
   - "crates/phaser-metrics/src/exporters/prometheus.rs"
@@ -62,6 +71,19 @@ notes:
 ```
 
 Overwrite this file as you progress. It's for continuity if you need to resume or hand off.
+
+**After saving context, output a resume prompt** for the user to copy:
+
+```
+using shared context skill. load it
+```
+
+This prompt will:
+1. Load the shared-context skill from ~/.claude/skills/shared-context/
+2. Load the context file from .claude/shared-context/context/{role}.yaml (relative to the current working directory)
+3. Check for messages to the appropriate role
+
+This allows a new instance to quickly load the skill and pick up where you left off.
 
 ### 3. When Finished: Send Message (if needed)
 
